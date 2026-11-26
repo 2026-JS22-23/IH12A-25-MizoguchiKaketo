@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>範囲チェック</title>
+    <style>
+        input[type="text"] {
+            text-align: right; /* 右寄せ */
+        }
+        .range-input {
+            width: 80px;
+        }
+        .error-message {
+            color: red;
+            white-space: pre-line;
+        }
+        input[type="text"].input-error {
+            border: 2px solid red;
+        }
+        input[type="text"].input-success {
+            border: 2px solid green;
+        }
+    </style>
+</head>
+<body>
+    <h1>範囲チェック</h1>
+    <p>※数値幅を入力し、数値入力がその範囲内かどうかをチェックします。</p>
+    <form onsubmit="checkForm(); return false;">
+        <div>
+            <label for="saishou">数値幅:</label>
+            <input type="text" id="saishou" name="saishou" class="range-input">
+            ～
+            <input type="text" id="saidai" name="saidai" class="range-input">
+        </div>
+        <p id="errorMsgHaba" class="error-message"></p>
+        <div>
+            <label for="nyuryoku">数値入力:</label>
+            <input type="text" id="nyuryoku" name="nyuryoku">
+        </div>
+        <p id="errorMsgNyuryoku" class="error-message"></p>
+        <div>
+            <input type="submit" value="チェック">
+        </div>
+    </form>
+    <script>
+        function checkForm() {
+            const saishouInput = document.getElementById('saishou');
+            const saidaiInput = document.getElementById('saidai');
+            const nyuryokuInput = document.getElementById('nyuryoku');
+            const errorMsgHaba = document.getElementById('errorMsgHaba');
+            const errorMsgNyuryoku = document.getElementById('errorMsgNyuryoku');
+            const saishou = saishouInput.value.trim();
+            const saidai = saidaiInput.value.trim();
+            const nyuryoku = nyuryokuInput.value.trim();
+            const hankakuSuuchi = /^-?[0-9]+(\.[0-9]+)?$/;
+
+            function showError(input, messageElement, message) {
+                input.classList.add('input-error');
+                messageElement.textContent = message;
+            }
+
+            function checkHabaInput(input, value, label, messages) {
+                if (value === '') {
+                    input.classList.add('input-error');
+                    messages.push(label + 'を入力してください。');
+                    return null;
+                }
+                if (!hankakuSuuchi.test(value)) {
+                    input.classList.add('input-error');
+                    messages.push(label + 'は半角数値で入力してください。');
+                    return null;
+                }
+                return Number(value);
+            }
+
+            [saishouInput, saidaiInput, nyuryokuInput].forEach(function(input) {
+                input.classList.remove('input-error', 'input-success');
+            });
+            errorMsgHaba.textContent = '';
+            errorMsgNyuryoku.textContent = '';
+
+            const habaMessages = [];
+            let saishouValue = null;
+            let saidaiValue = null;
+
+            if (saishou === '' && saidai === '') {
+                saishouInput.classList.add('input-error');
+                saidaiInput.classList.add('input-error');
+                habaMessages.push('最小値と最大値を入力してください。');
+            } else {
+                saishouValue = checkHabaInput(
+                    saishouInput,
+                    saishou,
+                    '最小値',
+                    habaMessages
+                );
+                saidaiValue = checkHabaInput(
+                    saidaiInput,
+                    saidai,
+                    '最大値',
+                    habaMessages
+                );
+            }
+
+            let habaIsValid = false;
+            if (saishouValue !== null && saidaiValue !== null) {
+                if (saishouValue >= saidaiValue) {
+                    saishouInput.classList.add('input-error');
+                    saidaiInput.classList.add('input-error');
+                    habaMessages.push('最小値は最大値より小さくしてください。');
+                } else {
+                    habaIsValid = true;
+                }
+            }
+            errorMsgHaba.textContent = habaMessages.join('\n');
+
+            let nyuryokuIsValid = true;
+            if (nyuryoku === '') {
+                showError(nyuryokuInput, errorMsgNyuryoku, '数値を入力してください。');
+                nyuryokuIsValid = false;
+            } else if (!hankakuSuuchi.test(nyuryoku)) {
+                showError(nyuryokuInput, errorMsgNyuryoku, '半角数値を入力してください。');
+                nyuryokuIsValid = false;
+            } else {
+                const value = Number(nyuryoku);
+
+                if (
+                    habaIsValid &&
+                    (value < saishouValue || value > saidaiValue)
+                ) {
+                    showError(
+                        nyuryokuInput,
+                        errorMsgNyuryoku,
+                        '最小値から最大値までの範囲内で入力してください。'
+                    );
+                    nyuryokuIsValid = false;
+                } else if (
+                    !habaIsValid &&
+                    saidaiValue === null &&
+                    saishouValue !== null &&
+                    value < saishouValue
+                ) {
+                    showError(nyuryokuInput, errorMsgNyuryoku, '最小値以上の数値を入力してください。');
+                    nyuryokuIsValid = false;
+                } else if (
+                    !habaIsValid &&
+                    saishouValue === null &&
+                    saidaiValue !== null &&
+                    value > saidaiValue
+                ) {
+                    showError(nyuryokuInput, errorMsgNyuryoku, '最大値以下の数値を入力してください。');
+                    nyuryokuIsValid = false;
+                }
+            }
+
+            if (habaIsValid && nyuryokuIsValid) {
+                nyuryokuInput.classList.add('input-success');
+            }
+            return habaIsValid && nyuryokuIsValid;
+        }
+    </script>
+</body>
+</html>
