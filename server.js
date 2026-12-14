@@ -48,6 +48,33 @@ const server = http.createServer(function(req, res) {
         return;
     }
 
+    // /delete?id=1 のようにアクセスした場合、削除確認画面を表示する
+    if (req.method === 'GET' && yuuaaru.pathname === '/delete') {
+        const kensakubun = 'SELECT * FROM users WHERE id = ?';
+
+        setuzoku.query(kensakubun, [bangou], function(machigai, kekka) {
+            if (machigai) {
+                res.end('<p>データベースエラー' + machigai.message + '</p>');
+                return;
+            }
+            if (kekka.length === 0) {
+                res.end('<p>該当するユーザーが見つかりません。</p>' +
+                    '<p><a href="/users">一覧に戻る</a></p>');
+                return;
+            }
+
+            const yuzaa = kekka[0];
+            const kakunin = '<h2>' + yuzaa.name + ' を削除しますか？</h2>' +
+                '<form method="post" action="/delete">' +
+                '<input type="hidden" name="id" value="' + yuzaa.id + '">' +
+                '<button type="submit">削除</button> ' +
+                '<a href="/users">キャンセル</a>' +
+                '</form>';
+            res.end(kakunin);
+        });
+        return;
+    }
+
     // 編集フォームから送信されたユーザー情報を更新する
     if (req.method === 'POST' && yuuaaru.pathname === '/update') {
         let deeta = '';
@@ -59,9 +86,16 @@ const server = http.createServer(function(req, res) {
         req.on('end', function() {
             const atai = new URLSearchParams(deeta);
             const id = atai.get('id');
-            const namae = atai.get('namae');
-            const meeru = atai.get('meeru');
+            const namae = (atai.get('namae') || '').trim();
+            const meeru = (atai.get('meeru') || '').trim();
             console.log('ID:', id, '名前:', namae, 'メール:', meeru);
+
+            if (namae === '' || meeru === '') {
+                res.statusCode = 400;
+                res.end('<p>名前とメールを入力してください。</p>' +
+                    '<p><a href="/edit?id=' + id + '">編集画面に戻る</a></p>');
+                return;
+            }
 
             const sql = 'UPDATE users SET name = ?, email = ? WHERE id = ?';
 
@@ -92,8 +126,16 @@ const server = http.createServer(function(req, res) {
 
         req.on('end', function() {
             const atai = new URLSearchParams(deeta);
-            const namae = atai.get('namae');
-            const meeru = atai.get('meeru');
+            const namae = (atai.get('namae') || '').trim();
+            const meeru = (atai.get('meeru') || '').trim();
+
+            if (namae === '' || meeru === '') {
+                res.statusCode = 400;
+                res.end('<p>名前とメールを入力してください。</p>' +
+                    '<p><a href="/new">追加画面に戻る</a></p>');
+                return;
+            }
+
             const sql = 'INSERT INTO users (name, email) VALUES (?, ?)';
 
             setuzoku.query(sql, [namae, meeru], function(err, kekka) {
@@ -112,8 +154,8 @@ const server = http.createServer(function(req, res) {
     if (yuuaaru.pathname === '/new') {
         res.end('<h1>ユーザー追加</h1>' +
             '<form action="/add" method="post">' +
-            '名前 <input name="namae"><br>' +
-            'メール <input name="meeru"><br>' +
+            '名前 <input name="namae" required><br>' +
+            'メール <input name="meeru" required><br>' +
             '<button>追加</button>' +
             '</form>');
         return;
@@ -137,8 +179,8 @@ const server = http.createServer(function(req, res) {
             const foomu = '<h1>ユーザー編集</h1>' +
                 '<form id="henshuuFoomu" method="post">' +
                 '<input type="hidden" name="id" value="' + user.id + '">' +
-                '名前 <input name="namae" value="' + user.name + '"><br>' +
-                'メール <input name="meeru" value="' + user.email + '"><br>' +
+                '名前 <input name="namae" value="' + user.name + '" required><br>' +
+                'メール <input name="meeru" value="' + user.email + '" required><br>' +
                 '<button type="button" onclick="koushinSuru()">更新</button>' +
                 '<button type="button" onclick="sakujoSuru()">削除</button>' +
                 '</form>' +
@@ -147,15 +189,12 @@ const server = http.createServer(function(req, res) {
                 'function koushinSuru() {' +
                 'const foomu = document.getElementById("henshuuFoomu");' +
                 'foomu.action = "/update";' +
-                'foomu.submit();' +
+                'foomu.requestSubmit();' +
                 '}' +
                 'function sakujoSuru() {' +
-                'if (!confirm("このユーザーを削除しますか？")) {' +
-                'return;' +
-                '}' +
                 'const foomu = document.getElementById("henshuuFoomu");' +
-                'foomu.action = "/delete";' +
-                'foomu.submit();' +
+                'const bangou = foomu.elements.id.value;' +
+                'window.location.href = "/delete?id=" + encodeURIComponent(bangou);' +
                 '}' +
                 '</script>';
             res.end(foomu);
@@ -204,12 +243,14 @@ const server = http.createServer(function(req, res) {
             hyou += '<form action="/delete" method="post" ' +
                 'onsubmit="return sakujoKakunin(this)">' +
                 '<table border="1">' +
-                '<tr><th>ID</th><th>名前</th><th>メール</th><th>選択</th></tr>';
+                '<tr><th>ID</th><th>名前</th><th>メール</th><th>選択</th><th>操作</th></tr>';
             results.forEach(function(gyou) {
                 hyou += '<tr><td>' + gyou.id + '</td>' +
                     '<td><a href="/edit?id=' + gyou.id + '">' + gyou.name + '</a></td>' +
                     '<td>' + gyou.email + '</td>' +
-                    '<td><input type="checkbox" name="id" value="' + gyou.id + '"></td></tr>';
+                    '<td><input type="checkbox" name="id" value="' + gyou.id + '"></td>' +
+                    '<td><a href="/edit?id=' + gyou.id + '">編集</a>　' +
+                    '<a href="/delete?id=' + gyou.id + '">削除</a></td></tr>';
             });
             hyou += '</table>' +
                 '<button type="submit">選択したユーザーを削除</button>' +
