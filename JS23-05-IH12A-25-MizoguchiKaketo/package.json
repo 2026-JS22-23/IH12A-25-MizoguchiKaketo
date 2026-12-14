@@ -1,0 +1,15 @@
+{
+  "name": "js23-05-ih12a-25-mizoguchikaketo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "mysql2": "^3.26.6"
+  }
+}
