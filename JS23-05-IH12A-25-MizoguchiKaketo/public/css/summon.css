@@ -1,0 +1,241 @@
+/* 召喚画面の数字入力、背景装飾、結果モーダルのゲージを装飾する。 */
+
+.shokan-modoru { font-size: clamp(.84rem, 2.1vw, 1.25rem); white-space: nowrap; }
+
+.shokan-modoru-e {
+  width: 1.3em;
+  flex: none;
+  fill: #ffdd55;
+  stroke: #1c1511;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.shokan-gamen {
+  width: min(45rem, calc(100% - 1.5rem));
+  margin-inline: auto;
+  --shokan-sumi: #1c1511;
+}
+
+/* コミック風の爆発形状と数字・星の装飾。 */
+.shokan-heda {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  gap: .12rem;
+  margin: .55rem 0 1.1rem;
+}
+
+.shokan-heda .shokan-midashi {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: .38em .25em;
+  background: none;
+  color: #fff;
+  font-size: clamp(1.65rem, 6.4vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -.05em;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  -webkit-text-stroke: .14em var(--shokan-sumi);
+  paint-order: stroke fill;
+  text-shadow: 0 .11em var(--shokan-sumi);
+}
+
+.shokan-midashi::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -.3rem;
+  background: linear-gradient(160deg, #ff91a4, #ff597c);
+  clip-path: polygon(0 44%, 6% 33%, 3% 18%, 15% 23%, 20% 5%, 30% 15%, 39% 2%, 48% 13%, 57% 0, 64% 14%, 72% 3%, 81% 17%, 91% 9%, 95% 27%, 100% 36%, 95% 49%, 100% 64%, 93% 68%, 95% 87%, 84% 81%, 80% 98%, 69% 90%, 63% 98%, 54% 86%, 44% 100%, 34% 87%, 24% 98%, 15% 86%, 7% 93%, 8% 74%, 2% 72%, 6% 58%);
+  content: "";
+}
+
+.shokan-heda p {
+  grid-column: 1 / -1;
+  margin: .12rem 0 0;
+  font-size: clamp(.98rem, 2.85vw, 1.6rem);
+  font-weight: 900;
+  text-align: center;
+}
+
+.shokan-heda-kazari,
+.shokan-gamen-kazari span {
+  color: #73d5ff;
+  font-size: clamp(1.1rem, 4.65vw, 2.8rem);
+  font-weight: 900;
+  -webkit-text-stroke: .13em var(--shokan-sumi);
+  paint-order: stroke fill;
+  transform: rotate(-15deg);
+}
+
+.shokan-heda-kazari:last-of-type { color: #ffde54; transform: rotate(12deg); }
+
+/* 数字入力のカードと、画面の主操作である召喚ボタン。 */
+.shokan-fomu {
+  width: min(42rem, 100%);
+  margin-inline: auto;
+  padding: clamp(.9rem, 3.2vw, 1.95rem);
+  border: .25rem solid var(--shokan-sumi);
+  border-radius: clamp(1.1rem, 3.3vw, 2rem);
+  background: #fffbf3;
+}
+
+.shokan-nyuryoku-raberu {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: clamp(1.13rem, 3.25vw, 1.92rem);
+  font-weight: 900;
+}
+
+.shokan-nyuryoku {
+  width: 100%;
+  padding: .55em .62em;
+  border: .17rem solid var(--shokan-sumi);
+  border-radius: .75rem;
+  background: #fffefd;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(1rem, 2.65vw, 1.55rem);
+}
+
+.shokan-nyuryoku::placeholder { color: #6d655f; }
+.shokan-setsumei { margin: .25rem 0 0 .2rem; font-size: .91rem; }
+
+.shokan-sousa {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(.3rem, 1.8vw, 1.2rem);
+  margin: clamp(.95rem, 2.6vw, 1.8rem) 0 .4rem;
+}
+
+.shokan-sousa .kyotsu-botan {
+  min-width: min(68%, 23rem);
+  padding: .28em .28em .35em;
+  font-size: clamp(1.5rem, 4.75vw, 3.25rem);
+}
+
+.shokan-sousa::before, .shokan-sousa::after {
+  flex: none;
+  width: clamp(1.1rem, 4.75vw, 2.1rem);
+  height: clamp(1.3rem, 6vw, 2.9rem);
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 64'%3E%3Cpath d='m10 3 28 17-4 8L4 14Zm-6 28 30 1v9L4 43Zm4 18 27-6 4 7-25 11Z' fill='%23ffdc46' stroke='%231c1511' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E");
+  content: "";
+}
+
+.shokan-sousa::after { transform: scaleX(-1); }
+
+.shokan-gamen-kazari {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: .4rem;
+  overflow: hidden;
+  padding: .6rem .5rem 0;
+  pointer-events: none;
+}
+
+.shokan-gamen-kazari img { width: clamp(4.5rem, 18vw, 10.5rem); filter: hue-rotate(27deg); }
+.shokan-gamen-kazari span { font-size: clamp(2.3rem, 8vw, 5rem); }
+.shokan-gamen-kazari span:nth-child(2) { color: #ff89a5; transform: rotate(10deg); }
+.shokan-gamen-kazari .shokan-kazari-hoshi { color: #ffdf51; font-size: clamp(1.35rem, 4vw, 2.8rem); transform: rotate(12deg); }
+
+/* 結果モーダルはイラストと値を上段、登録フォームを下段に置く。 */
+.shokan-modaru {
+  width: min(38rem, calc(100% - 1.5rem));
+  padding: clamp(.85rem, 2.9vw, 1.65rem);
+  background: #fff8e6;
+  --shokan-sumi: #1c1511;
+}
+
+.kekka-heda {
+  margin-bottom: .75rem;
+  padding: .3rem .6rem .5rem;
+  border-radius: 1.3rem;
+  background: #ffb5cc;
+  text-align: center;
+}
+
+.kekka-heda h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.75rem, 5.2vw, 3.15rem);
+  font-weight: 900;
+  line-height: 1.15;
+  -webkit-text-stroke: .13em var(--shokan-sumi);
+  paint-order: stroke fill;
+  text-shadow: 0 .09em var(--shokan-sumi);
+}
+
+.kekka-heda p { margin: .3rem 0 0; font-weight: 800; }
+
+.kekka-sutetas {
+  display: grid;
+  grid-template-columns: minmax(3.2rem, 1fr) minmax(0, 2.3fr);
+  align-items: center;
+  gap: clamp(.35rem, 2.3vw, 1.1rem);
+  margin-bottom: .75rem;
+  padding-bottom: .85rem;
+  border-bottom: .13rem solid #b8afa0;
+}
+
+.kekka-sutetas img { width: 100%; filter: hue-rotate(27deg); }
+.sutetas-ichiran { display: grid; gap: .3rem; margin: 0; }
+.sutetas-gyo { display: grid; grid-template-columns: 2.5em minmax(0, 1fr); align-items: center; }
+.sutetas-gyo dt { font-weight: 900; }
+.sutetas-gyo dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.25em;
+  align-items: center;
+  gap: .35em;
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sutetas-geji {
+  width: 100%;
+  height: 1.05rem;
+  background: #eae6df;
+  border: 1px solid #857d74;
+  border-radius: .38rem;
+}
+
+.sutetas-geji::-webkit-meter-bar { border: 0; border-radius: inherit; background: #eae6df; }
+.sutetas-geji::-webkit-meter-optimum-value { border-radius: .32rem; background: var(--geji-iro); }
+.sutetas-geji::-moz-meter-bar { border-radius: .32rem; background: var(--geji-iro); }
+.iro-hp { --geji-iro: #ff91a2; }
+.iro-atk { --geji-iro: #ffc96e; }
+.iro-up { --geji-iro: #c7a6fa; }
+.iro-def { --geji-iro: #79d4f4; }
+.iro-spd { --geji-iro: #a4d980; }
+
+.toroku-nyuryoku-waku { min-width: 0; margin: 0; padding: 0; border: 0; }
+.toroku-sousa {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .66rem;
+  margin-top: .95rem;
+}
+.toroku-sousa .kyotsu-botan { padding-inline: .15rem; font-size: clamp(.92rem, 2.8vw, 1.55rem); }
+.sutetas-gyo dd span { white-space: nowrap; }
+
+@media (max-height: 610px) {
+  .shokan-modaru { padding: .8rem 1rem 1rem; }
+  .kekka-heda { margin-bottom: .45rem; }
+  .kekka-heda h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); }
+  .kekka-sutetas { margin-bottom: .5rem; padding-bottom: .5rem; }
+  .shokan-modaru .shokan-nyuryoku-raberu { font-size: 1.28rem; }
+  .shokan-modaru .shokan-nyuryoku { padding-block: .35em; font-size: 1.16rem; }
+  .toroku-sousa { margin-top: .55rem; }
+}
+
+@media (max-width: 32rem) {
+  .kekka-sutetas { font-size: .86rem; }
+  .sutetas-gyo { grid-template-columns: 2.15em minmax(0, 1fr); }
+}

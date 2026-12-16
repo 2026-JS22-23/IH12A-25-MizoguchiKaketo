@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- 所持モンスターから対戦する2体を選ぶ画面。battle-preparation.js が選択を管理する。 -->
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>対戦準備！ | ナンバト</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/battle-preparation.css">
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/validation.js"></script>
+    <script defer src="/js/battle-preparation.js"></script>
+</head>
+<body>
+    <!-- ロゴ・画面タイトル・ホームへのリンク -->
+    <header class="gamen-heda junbi-heda">
+        <img class="junbi-rogo" src="/images/logo.svg" alt="ナンバト">
+        <div class="junbi-annaibun">
+            <h1 class="gamen-midashi junbi-midashi">対戦準備！</h1>
+            <p>戦わせるモンスターを選ぼう！</p>
+        </div>
+        <a class="kyotsu-botan haiiro junbi-modoru" href="/home.html"><span aria-hidden="true">⌂</span> ホームへ戻る</a>
+        <img class="junbi-kazari junbi-kazari-a" src="/images/monster-blue.svg" alt="">
+        <img class="junbi-kazari junbi-kazari-b" src="/images/monster-yellow.svg" alt="">
+    </header>
+
+    <main class="junbi-honbun">
+        <!-- 左右で同じ所持一覧を表示し、プレイヤーごとに1体を選ぶ -->
+        <form id="taisen-junbi">
+            <div class="sentaku-ichiran" id="sentaku-ichiran" aria-busy="true">
+                <section class="sentaku-waku pureiya-a" aria-labelledby="junbi-pureiya-a">
+                    <h2 id="junbi-pureiya-a">PLAYER A <small>（自分）</small></h2>
+                    <div class="sentaku-hyo">
+                        <table aria-labelledby="junbi-pureiya-a">
+                            <thead>
+                                <tr><th scope="col">名前</th><th scope="col">HP</th><th scope="col">ATK</th><th scope="col">UP</th><th scope="col">DEF</th><th scope="col">SPD</th></tr>
+                            </thead>
+                            <tbody id="ichiran-a"></tbody>
+                        </table>
+                    </div>
+                    <div class="sentaku-chu">
+                        <span class="sentaku-fuda">選択中のモンスター</span>
+                        <span id="sentaku-namae-a" class="sentaku-namae">未選択</span>
+                        <button type="button" class="sentaku-kaijo" id="kaijo-a" aria-label="PLAYER Aの選択を解除" disabled>×</button>
+                    </div>
+                </section>
+                <section class="sentaku-waku pureiya-b" aria-labelledby="junbi-pureiya-b">
+                    <h2 id="junbi-pureiya-b">PLAYER B <small>（相手）</small></h2>
+                    <div class="sentaku-hyo">
+                        <table aria-labelledby="junbi-pureiya-b">
+                            <thead>
+                                <tr><th scope="col">名前</th><th scope="col">HP</th><th scope="col">ATK</th><th scope="col">UP</th><th scope="col">DEF</th><th scope="col">SPD</th></tr>
+                            </thead>
+                            <tbody id="ichiran-b"></tbody>
+                        </table>
+                    </div>
+                    <div class="sentaku-chu">
+                        <span class="sentaku-fuda">選択中のモンスター</span>
+                        <span id="sentaku-namae-b" class="sentaku-namae">未選択</span>
+                        <button type="button" class="sentaku-kaijo" id="kaijo-b" aria-label="PLAYER Bの選択を解除" disabled>×</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 選択できない理由・再読み込み・開始操作 -->
+            <div class="junbi-sosa">
+                <p id="junbi-messeji" class="era-messeji" role="status">モンスターを読み込んでいます…</p>
+                <button type="button" id="ichiran-saishutoku" class="kyotsu-botan ao" hidden>再読み込み</button>
+                <button type="submit" id="taisen-kaishi" class="kyotsu-botan kiiro junbi-kaishi" disabled>対戦開始！</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

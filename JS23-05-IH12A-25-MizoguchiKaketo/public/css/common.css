@@ -1,0 +1,105 @@
+/* ナンバトの共通スタイル。コミック調の背景・配色・操作部品を揃える。 */
+:root {
+    --sumi: #201918;
+    --kurimu: #fffaf0;
+    --kiiro: #ffdd4f;
+    --ao: #a4e3fa;
+    --pinku: #ffaec4;
+    --midori: #a1d75d;
+    --aka: #af2432;
+    --wakusen: 3px solid var(--sumi);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--sumi);
+    background: #fff4bf url('/images/background.svg') center / cover fixed;
+    font: 700 1rem/1.5 "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+}
+
+img { max-width: 100%; }
+h1, h2, h3, p { margin-block: 0; }
+input, button { font: inherit; color: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+/* 共通ヘッダー・見出し */
+.gamen-heda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: min(100% - 2rem, 1200px);
+    margin-inline: auto;
+    padding-block: .35rem;
+}
+
+.gamen-heda img { display: block; width: clamp(120px, 24vw, 270px); }
+.gamen-midashi { font-size: clamp(1.7rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.15; }
+
+/* ボタンと必須ラベル */
+.kyotsu-botan {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .4em;
+    border: var(--wakusen);
+    border-radius: .9em;
+    padding: .5em 1.05em;
+    background: var(--kurimu);
+    box-shadow: 0 .19em 0 var(--sumi);
+    font-weight: 900;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    transition: translate .12s, box-shadow .12s, filter .12s;
+}
+
+.kyotsu-botan.kiiro { background: var(--kiiro); }
+.kyotsu-botan.ao { background: var(--ao); }
+.kyotsu-botan.pinku { background: var(--pinku); }
+.kyotsu-botan.haiiro { background: #fffdf8; }
+.kyotsu-botan:not(:disabled):hover { filter: brightness(1.06); }
+.kyotsu-botan:not(:disabled):active { translate: 0 .14em; box-shadow: 0 .05em 0 var(--sumi); }
+.kyotsu-botan:disabled { opacity: .58; box-shadow: none; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #2066b5; outline-offset: 3px; }
+
+.hissu {
+    display: inline-block;
+    padding: .15em .42em;
+    border-radius: .35em;
+    color: white;
+    background: #c53742;
+    font-size: .73em;
+    vertical-align: middle;
+}
+
+.era-messeji { color: var(--aka); overflow-wrap: anywhere; }
+.era-messeji:empty { display: none; }
+
+/* ネイティブ dialog によって背景へのフォーカス・操作を防ぐ。 */
+.modaru {
+    width: min(42rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    border: 4px solid var(--sumi);
+    border-radius: clamp(1.1rem, 4vw, 2.7rem);
+    color: inherit;
+    background: var(--kurimu);
+    padding: clamp(1rem, 3.5vw, 2rem);
+    box-shadow: 0 .35rem 0 var(--sumi);
+}
+
+.modaru::backdrop { background: rgb(31 22 17 / 62%); }
+body:has(.modaru[open]) { overflow: hidden; }
+
+/* 表はセル文字を安全に折り返し、画面別の配色を重ねられるようにする。 */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .35em .55em; }
+td { overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; }
+}

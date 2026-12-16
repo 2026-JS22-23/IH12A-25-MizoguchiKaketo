@@ -1,0 +1,140 @@
+<!doctype html>
+<!-- 所持モンスターの一覧・名前変更・削除を表示する。操作は js/home.js が担当する。 -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>所持モンスター一覧 | ナンバト</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/validation.js"></script>
+  <script defer src="/js/home.js"></script>
+</head>
+<body>
+  <!-- 共通ヘッダーと画面遷移 -->
+  <header class="gamen-heda">
+    <img src="/images/logo.svg" alt="ナンバト">
+    <a class="kyotsu-botan haiiro homu-modoru" href="/index.html">
+      <svg class="homu-modoru-e" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 11 12 2l10 9-2 2-1.5-1.4V22h-5v-6h-3v6h-5V11.6L4 13z"/>
+      </svg>
+      タイトルへ戻る
+    </a>
+  </header>
+
+  <main class="homu">
+    <nav class="homu-sousa" aria-label="ゲームメニュー">
+      <a class="homu-sousa-annai irowake-shokan" href="/summon.html">
+        <img src="/images/monster-yellow.svg" alt="">
+        <span>
+          <strong>モンスター召喚</strong>
+          <small>新しい数字でモンスターを召喚しよう！</small>
+        </span>
+      </a>
+      <a class="homu-sousa-annai irowake-taisen" href="/battle-preparation.html">
+        <img src="/images/monster-blue.svg" alt="">
+        <span>
+          <strong>対戦する</strong>
+          <small>どっちが強いか決めよう！</small>
+        </span>
+      </a>
+    </nav>
+
+    <!-- 一覧の見出し・所持数と並び替え可能なテーブル -->
+    <section class="ichiran-waku" aria-labelledby="ichiran-midashi">
+      <div class="ichiran-heda">
+        <h1 id="ichiran-midashi" tabindex="-1">所持モンスター一覧</h1>
+        <p class="shoji-su">所持数：<span id="shoji-su">—</span>体</p>
+      </div>
+      <div class="ichiran-hyo-waku">
+        <table class="ichiran-hyo" aria-labelledby="ichiran-midashi">
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-narabikae="name" disabled>名前 <span aria-hidden="true">↕</span></button></th>
+              <th scope="col"><button type="button" data-narabikae="hp" disabled>HP <span aria-hidden="true">↕</span></button></th>
+              <th scope="col"><button type="button" data-narabikae="atk" disabled>ATK <span aria-hidden="true">↕</span></button></th>
+              <th scope="col"><button type="button" data-narabikae="up" disabled>UP <span aria-hidden="true">↕</span></button></th>
+              <th scope="col"><button type="button" data-narabikae="def" disabled>DEF <span aria-hidden="true">↕</span></button></th>
+              <th scope="col"><button type="button" data-narabikae="spd" disabled>SPD <span aria-hidden="true">↕</span></button></th>
+              <th scope="col" class="ichiran-sousa-retsu">操作</th>
+            </tr>
+          </thead>
+          <tbody id="monsuta-ichiran"></tbody>
+        </table>
+      </div>
+      <div class="ichiran-joho">
+        <p id="ichiran-jotai" role="status">モンスターを読み込んでいます…</p>
+        <button id="ichiran-saiyomikomi" class="kyotsu-botan haiiro" type="button" hidden>一覧を再読み込み</button>
+      </div>
+    </section>
+
+    <footer class="homu-futta">
+      <img src="/images/monster-blue.svg" alt="">
+      <p>いっぱい集めて、戦わせよう！</p>
+      <img src="/images/monster-pink.svg" alt="">
+    </footer>
+  </main>
+
+  <!-- APIで取得した各モンスターに対し、安全にテキストを設定するためのひな型 -->
+  <template id="monsuta-gyo">
+    <tr>
+      <th scope="row" class="ichiran-namae"></th>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>
+        <div class="gyo-sousa">
+          <button type="button" class="kyotsu-botan ao" data-sousa="namae" title="名前変更">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m3 17 12-12 4 4L7 21l-5 1zM13 7l4 4m-1-7 2-2a1.4 1.4 0 0 1 2 0l2 2a1.4 1.4 0 0 1 0 2l-2 2"/>
+            </svg>
+          </button>
+          <button type="button" class="kyotsu-botan pinku" data-sousa="sakujo" title="削除">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/>
+            </svg>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <!-- 名前変更：現在の名前と入力欄を並べ、同じ個体の名前だけを更新する -->
+  <dialog id="namae-henko-modaru" class="modaru homu-modaru namae-modaru" aria-labelledby="namae-midashi">
+    <h2 id="namae-midashi" class="homu-modaru-midashi">名前変更！</h2>
+    <p class="genzai-namae">現在の名前 <strong id="genzai-namae"></strong></p>
+    <form id="namae-henko-fomu" novalidate>
+      <fieldset class="modaru-nyuryoku-waku">
+        <label class="homu-nyuryoku-raberu" for="namae-nyuryoku">モンスターの名前 <span class="hissu">必須</span></label>
+        <input id="namae-nyuryoku" type="text" required autocomplete="off" aria-describedby="namae-setsumei namae-era">
+        <p id="namae-setsumei" class="nyuryoku-setsumei">20文字以内・数字使用不可</p>
+        <p id="namae-era" class="era-messeji" role="alert"></p>
+        <div class="modaru-sousa">
+          <button type="button" class="kyotsu-botan haiiro" data-tojiru>キャンセル</button>
+          <button type="submit" class="kyotsu-botan kiiro">変更する！</button>
+        </div>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <!-- 削除：対象の名前を示し、明示的に削除を選んだ場合のみ実行する -->
+  <dialog id="sakujo-kakunin-modaru" class="modaru homu-modaru sakujo-modaru" aria-labelledby="sakujo-midashi" aria-describedby="sakujo-kakunin sakujo-setsumei">
+    <h2 id="sakujo-midashi" class="homu-modaru-midashi">お別れ</h2>
+    <div class="sakujo-e" aria-hidden="true"><img src="/images/monster-yellow.svg" alt=""></div>
+    <p id="sakujo-kakunin" class="sakujo-kakunin"></p>
+    <p id="sakujo-setsumei">削除したモンスターは元に戻せません。</p>
+    <form id="sakujo-fomu">
+      <fieldset class="modaru-nyuryoku-waku">
+        <p id="sakujo-era" class="era-messeji" role="alert"></p>
+        <div class="modaru-sousa">
+          <button type="button" class="kyotsu-botan haiiro" data-tojiru autofocus>キャンセル</button>
+          <button type="submit" class="kyotsu-botan pinku">削除</button>
+        </div>
+      </fieldset>
+    </form>
+  </dialog>
+</body>
+</html>

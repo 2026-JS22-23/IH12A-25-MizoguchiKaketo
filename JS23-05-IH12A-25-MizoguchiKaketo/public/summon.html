@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- 召喚数字の入力と結果モーダルを表示する。通信とフォーム操作は js/summon.js が担当する。 -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>モンスター召喚 | ナンバト</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/summon.css">
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/validation.js"></script>
+  <script defer src="/js/summon.js"></script>
+</head>
+<body>
+  <!-- 共通ヘッダー -->
+  <header class="gamen-heda">
+    <img src="/images/logo.svg" alt="ナンバト">
+    <a class="kyotsu-botan haiiro shokan-modoru" href="/home.html">
+      <svg class="shokan-modoru-e" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 12 11 3v6h11v6H11v6z"/>
+      </svg>
+      ホームへ戻る
+    </a>
+  </header>
+
+  <main class="shokan-gamen">
+    <!-- コミック風の画面タイトル -->
+    <div class="shokan-heda">
+      <span class="shokan-heda-kazari" aria-hidden="true">3</span>
+      <h1 class="gamen-midashi shokan-midashi">モンスター召喚！</h1>
+      <span class="shokan-heda-kazari" aria-hidden="true">★</span>
+      <p>どんなモンスターが出るかな？</p>
+    </div>
+
+    <!-- 先頭の0を含む文字列をそのままサーバーへ送る -->
+    <form id="shokan-fomu" class="shokan-fomu" novalidate>
+      <label class="shokan-nyuryoku-raberu" for="shokan-suji-nyuryoku">召喚数字 <span class="hissu">必須</span></label>
+      <input id="shokan-suji-nyuryoku" class="shokan-nyuryoku" type="text" inputmode="numeric" required
+        autocomplete="off" placeholder="数字を入力してください" aria-describedby="shokan-suji-setsumei shokan-era">
+      <p id="shokan-suji-setsumei" class="shokan-setsumei">半角数字1〜10桁</p>
+      <p id="shokan-era" class="era-messeji" role="alert"></p>
+      <div class="shokan-sousa">
+        <button id="shokan-botan" class="kyotsu-botan kiiro" type="submit">召喚する！</button>
+      </div>
+    </form>
+
+    <div class="shokan-gamen-kazari" aria-hidden="true">
+      <img src="/images/monster-yellow.svg" alt="">
+      <span class="shokan-kazari-suji">7</span>
+      <span class="shokan-kazari-suji">5</span>
+      <span class="shokan-kazari-hoshi">★</span>
+    </div>
+  </main>
+
+  <!-- 召喚結果：ステータスを確認してから名前を入力する -->
+  <dialog id="kekka-modaru" class="modaru shokan-modaru" aria-labelledby="kekka-midashi">
+    <header class="kekka-heda">
+      <h2 id="kekka-midashi" tabindex="-1" autofocus>召喚成功！</h2>
+      <p>召喚数字：<span id="kekka-shokan-suji"></span></p>
+    </header>
+    <div class="kekka-sutetas">
+      <img src="/images/monster-yellow.svg" alt="">
+      <dl id="sutetas-ichiran" class="sutetas-ichiran"></dl>
+    </div>
+
+    <form id="toroku-fomu" novalidate>
+      <fieldset class="toroku-nyuryoku-waku">
+        <label class="shokan-nyuryoku-raberu" for="namae-nyuryoku">モンスターの名前 <span class="hissu">必須</span></label>
+        <input id="namae-nyuryoku" class="shokan-nyuryoku" type="text" required autocomplete="off"
+          placeholder="好きな名前を付けよう！" aria-describedby="namae-setsumei toroku-era">
+        <p id="namae-setsumei" class="shokan-setsumei">20文字以内・数字使用不可</p>
+        <p id="toroku-era" class="era-messeji" role="alert"></p>
+        <div class="toroku-sousa">
+          <button id="toroku-kyanseru" class="kyotsu-botan haiiro" type="button">キャンセル</button>
+          <button class="kyotsu-botan kiiro" type="submit">仲間にする！</button>
+        </div>
+      </fieldset>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,15 +1,18 @@
 {
   "name": "js23-05-ih12a-25-mizoguchikaketo",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "数字でモンスターを召喚するCRUD実習アプリ「ナンバト」",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "mysql2": "^3.26.6"
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "3.26.6"
   }
 }

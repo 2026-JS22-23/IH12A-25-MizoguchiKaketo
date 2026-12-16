@@ -1,0 +1,315 @@
+/* 対戦準備画面の見出し・左右のモンスター一覧・開始操作を装飾する。 */
+
+/* コミック風の見出しと、左右上部の共通ナビゲーション */
+.junbi-heda,
+.junbi-honbun {
+    width: min(100% - 1.5rem, 68rem);
+    margin-inline: auto;
+}
+
+.junbi-heda {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: start;
+    gap: .5rem;
+    min-height: 10.75rem;
+    padding: .5rem .3rem 1rem;
+}
+
+.junbi-heda .junbi-rogo {
+    width: clamp(7rem, 25vw, 18rem);
+    max-width: 100%;
+}
+
+.junbi-annaibun {
+    z-index: 1;
+    text-align: center;
+}
+
+.junbi-midashi {
+    position: relative;
+    isolation: isolate;
+    margin: .4rem 0 0;
+    padding: .7rem .95rem;
+    color: #fff;
+    font-size: clamp(1.7rem, 6vw, 4.2rem);
+    line-height: 1.18;
+    white-space: nowrap;
+    -webkit-text-stroke: .13em #171211;
+    paint-order: stroke fill;
+    text-shadow: 0 .11em #171211;
+}
+
+.junbi-midashi::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 -.3rem;
+    background: linear-gradient(160deg, #ff8ea8, #ff517d);
+    clip-path: polygon(0 42%, 8% 29%, 6% 14%, 20% 19%, 25% 2%, 35% 13%, 46% 0, 56% 13%, 64% 1%, 74% 14%, 85% 4%, 86% 20%, 98% 17%, 93% 38%, 100% 52%, 92% 63%, 97% 82%, 83% 78%, 77% 98%, 65% 85%, 54% 99%, 45% 88%, 35% 100%, 27% 87%, 15% 96%, 15% 79%, 2% 83%, 7% 61%);
+    content: "";
+}
+
+.junbi-annaibun p {
+    margin: .15rem 0 0;
+    font-size: clamp(.85rem, 2.5vw, 1.5rem);
+    font-weight: 900;
+}
+
+.junbi-modoru {
+    justify-self: end;
+    margin-top: .55rem;
+    padding: .35rem .85rem;
+    background: #fffaf0;
+    font-size: clamp(.8rem, 2vw, 1.3rem);
+    white-space: nowrap;
+}
+
+.junbi-modoru span {
+    color: #7d5100;
+    font-size: 1.3em;
+}
+
+.junbi-heda .junbi-kazari {
+    position: absolute;
+    bottom: -.13rem;
+    width: clamp(4.5rem, 13vw, 8rem);
+    max-height: 6rem;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.junbi-kazari-a {
+    left: 10%;
+    filter: saturate(.25) brightness(1.15);
+    transform: rotate(-6deg);
+}
+
+.junbi-kazari-b {
+    right: 10%;
+    filter: hue-rotate(35deg);
+    transform: rotate(6deg);
+}
+
+/* プレイヤーのテーマ色を見出し・表・選択表示に使う。 */
+.sentaku-ichiran {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .55rem;
+}
+
+.pureiya-a {
+    --junbi-iro: #a7e3fa;
+    --junbi-usui-iro: #d3f0fb;
+    --junbi-koi-iro: #006f9e;
+}
+
+.pureiya-b {
+    --junbi-iro: #ffb6cc;
+    --junbi-usui-iro: #ffdae5;
+    --junbi-koi-iro: #ae2254;
+}
+
+.sentaku-waku {
+    min-width: 0;
+    padding: .5rem;
+    border: 3px solid #171211;
+    border-radius: 2rem;
+    background: #fffbf2;
+    box-shadow: 0 3px #171211;
+}
+
+.sentaku-waku h2 {
+    margin: 0 0 .52rem;
+    padding: .22rem .3rem;
+    border-radius: 2rem;
+    background: var(--junbi-iro);
+    font-size: clamp(1.4rem, 3.8vw, 2.55rem);
+    font-weight: 900;
+    text-align: center;
+    -webkit-text-stroke: .15em #fff;
+    paint-order: stroke fill;
+}
+
+.sentaku-waku h2 small {
+    font-size: .53em;
+    white-space: nowrap;
+}
+
+/* 行が増えても、表の見出しと選択中のモンスターは見失わない。 */
+.sentaku-hyo {
+    max-height: 15rem;
+    overflow: auto;
+    border: 3px solid #171211;
+    border-radius: .75rem;
+}
+
+.sentaku-hyo table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    background: #fffdf8;
+    text-align: center;
+    font-size: clamp(.8rem, 1.8vw, 1.15rem);
+}
+
+.sentaku-hyo th {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    background: var(--junbi-iro);
+    font-weight: 900;
+}
+
+.sentaku-hyo th:first-child {
+    width: 37%;
+}
+
+.sentaku-hyo th,
+.sentaku-hyo td {
+    padding: .23rem .12rem;
+    border-bottom: 1px solid #9a8f80;
+}
+
+.sentaku-hyo tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.sentaku-hyo .sentaku-gyo td {
+    background: var(--junbi-usui-iro);
+}
+
+.sentaku-hyo .mukou-gyo td {
+    background: #eeeae2;
+    color: #57504b;
+}
+
+.sentaku-hyo .ichiran-messeji {
+    height: 7.6rem;
+    padding: .75rem;
+}
+
+.sentaku-hyo label {
+    display: flex;
+    align-items: center;
+    gap: .37rem;
+    padding-inline: .35rem .07rem;
+    font-weight: 800;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.sentaku-hyo input {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    margin: 0;
+    accent-color: var(--junbi-koi-iro);
+    cursor: inherit;
+}
+
+.sentaku-hyo .mukou-gyo label {
+    cursor: not-allowed;
+}
+
+.sentaku-chu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-height: 4.3rem;
+    margin-top: .32rem;
+    padding: .2rem .15rem;
+}
+
+.sentaku-fuda,
+.sentaku-namae {
+    padding: .35rem .55rem;
+    border: 2px solid #171211;
+    border-radius: 1.4rem;
+    font-weight: 900;
+    text-align: center;
+}
+
+.sentaku-fuda {
+    flex: none;
+    background: var(--junbi-iro);
+    font-size: clamp(.72rem, 1.7vw, 1.05rem);
+}
+
+.sentaku-namae {
+    width: 45%;
+    background: #fffdf8;
+    font-size: clamp(.9rem, 2.4vw, 1.5rem);
+    overflow-wrap: anywhere;
+}
+
+.sentaku-kaijo {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 2px solid #171211;
+    border-radius: 50%;
+    background: #fffdf8;
+    color: #171211;
+    font: 900 1.35rem / 1 sans-serif;
+    cursor: pointer;
+}
+
+.sentaku-kaijo:disabled {
+    visibility: hidden;
+}
+
+/* 開始ボタンとエラー表示 */
+.junbi-sosa {
+    display: grid;
+    justify-items: center;
+    gap: .65rem;
+    padding: .95rem .3rem 1.35rem;
+    text-align: center;
+}
+
+.junbi-sosa [hidden] {
+    display: none;
+}
+
+.junbi-sosa .era-messeji {
+    margin: 0;
+}
+
+.junbi-sosa .era-messeji:empty {
+    display: none;
+}
+
+.junbi-sosa .junbi-kaishi {
+    min-width: min(100%, 23rem);
+    padding: .38rem 1.1rem;
+    font-size: clamp(1.8rem, 5vw, 3.15rem);
+}
+
+@media (max-width: 39rem) {
+    .junbi-heda {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        min-height: 0;
+        padding-bottom: .65rem;
+    }
+
+    .junbi-annaibun {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+
+    .junbi-heda .junbi-kazari {
+        display: none;
+    }
+
+    .sentaku-ichiran {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .8rem;
+    }
+}

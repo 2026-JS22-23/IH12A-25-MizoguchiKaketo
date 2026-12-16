@@ -1,0 +1,522 @@
+/* 対戦画面のカード、ログ、勝利演出をコミック調に整える。 */
+
+.batoru-heda,
+.batoru-honbun {
+    width: min(100% - 1.5rem, 64rem);
+    margin-inline: auto;
+}
+
+.pureiya-a {
+    --batoru-iro: #9cdef8;
+    --batoru-usui-iro: #e2f6ff;
+    --batoru-koi-iro: #15639a;
+}
+
+.pureiya-b {
+    --batoru-iro: #f9a5c1;
+    --batoru-usui-iro: #ffedf3;
+    --batoru-koi-iro: #a71a51;
+}
+
+/* 画面上部のタイトル・攻撃プレイヤー・ターン数 */
+.batoru-heda {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: start;
+    gap: .5rem;
+    min-height: 10.55rem;
+    padding: .3rem .6rem .65rem;
+}
+
+.batoru-heda .batoru-rogo {
+    width: clamp(6.5rem, 24vw, 16.5rem);
+    max-width: 100%;
+}
+
+.batoru-annaibun {
+    z-index: 1;
+    justify-self: center;
+    text-align: center;
+}
+
+.bakuhatsu-midashi {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    margin: 0 auto .18rem;
+    padding: .58rem 1.3rem;
+    color: #fff;
+    font-size: clamp(2.15rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.08;
+    white-space: nowrap;
+    -webkit-text-stroke: .15em #171211;
+    paint-order: stroke fill;
+    text-shadow: 0 .11em #171211;
+}
+
+.bakuhatsu-midashi::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(160deg, #fc92ae, #f65283);
+    clip-path: polygon(0 42%, 8% 29%, 6% 14%, 20% 19%, 25% 2%, 35% 13%, 46% 0, 56% 13%, 64% 1%, 74% 14%, 85% 4%, 86% 20%, 98% 17%, 93% 38%, 100% 52%, 92% 63%, 97% 82%, 83% 78%, 77% 98%, 65% 85%, 54% 99%, 45% 88%, 35% 100%, 27% 87%, 15% 96%, 15% 79%, 2% 83%, 7% 61%);
+    content: "";
+}
+
+.kogeki-fuda,
+.tan-fuda {
+    margin: 0;
+    padding: .32rem .7rem;
+    border: 3px solid #171211;
+    border-radius: 2rem;
+    background: #fffdf6;
+    box-shadow: 0 2px #171211;
+    text-align: center;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.kogeki-fuda {
+    min-width: min(100%, 21rem);
+    font-size: clamp(1rem, 3.25vw, 2rem);
+}
+
+.kogeki-fuda strong {
+    padding-inline: .25em;
+    border-radius: .33rem;
+    background: var(--batoru-iro, #a5e0f9);
+    -webkit-text-stroke: .1em #fff;
+    paint-order: stroke fill;
+}
+
+.tan-fuda {
+    justify-self: end;
+    min-width: 5.2em;
+    margin-top: .55rem;
+    font-size: clamp(.85rem, 2.7vw, 1.7rem);
+}
+
+.tan-fuda span {
+    color: #e65d89;
+    -webkit-text-stroke: .12em #171211;
+    paint-order: stroke fill;
+}
+
+.batoru-heda .batoru-kazari {
+    position: absolute;
+    bottom: -.35rem;
+    width: clamp(4.5rem, 13vw, 8rem);
+    max-height: 6rem;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.batoru-kazari-a {
+    left: 10%;
+    filter: saturate(.25) brightness(1.15);
+    transform: rotate(-6deg);
+}
+
+.batoru-kazari-b {
+    right: 10%;
+    filter: hue-rotate(35deg);
+    transform: rotate(6deg);
+}
+
+/* モンスターカードと、中央のVSマーク */
+.taisen-kado-ichiran {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.38rem, 3vw, 2.3rem);
+}
+
+.taisen-kado {
+    min-width: 0;
+    padding: .45rem;
+    border: 3px solid #171211;
+    border-radius: 1.8rem;
+    background: #fffdf8;
+    box-shadow: 0 3px #171211;
+}
+
+.taisen-kado h2 {
+    margin: 0 0 .12rem;
+    padding: .1rem;
+    border-radius: 1.5rem;
+    background: var(--batoru-iro);
+    font-size: clamp(1rem, 3.1vw, 2rem);
+    font-weight: 900;
+    text-align: center;
+    -webkit-text-stroke: .14em #fff;
+    paint-order: stroke fill;
+}
+
+.monsuta-butai {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-items: end;
+    justify-items: center;
+    min-height: clamp(7rem, 16vw, 10.7rem);
+    padding: .12rem .45rem .3rem;
+    border-radius: .35rem;
+    background: repeating-conic-gradient(from 6deg at 50% 77%, var(--batoru-usui-iro) 0deg 14deg, var(--batoru-iro) 14deg 31deg);
+}
+
+.batoru-namae {
+    margin: 0;
+    font-size: clamp(1rem, 3.3vw, 2rem);
+    font-weight: 900;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+    -webkit-text-stroke: .12em #fffdf8;
+    paint-order: stroke fill;
+}
+
+.monsuta-butai img {
+    width: min(88%, clamp(5.1rem, 18vw, 12.25rem));
+    height: clamp(4.5rem, 12vw, 7.8rem);
+    object-fit: contain;
+}
+
+.tai-kazari {
+    --tai-katachi: polygon(50% 0, 62% 16%, 81% 9%, 82% 29%, 100% 39%, 87% 51%, 99% 69%, 79% 74%, 76% 93%, 62% 86%, 50% 100%, 39% 85%, 20% 92%, 18% 72%, 0 65%, 12% 50%, 0 36%, 19% 28%, 20% 9%, 38% 16%);
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: clamp(2.8rem, 13vw, 8rem);
+    aspect-ratio: 1;
+    isolation: isolate;
+    transform: translate(-50%, -50%) rotate(-7deg);
+    filter: drop-shadow(0 0 3px #fff);
+    color: #fff;
+    font-size: clamp(1.1rem, 5vw, 3.1rem);
+    font-weight: 900;
+    -webkit-text-stroke: .2em #171211;
+    paint-order: stroke fill;
+    pointer-events: none;
+}
+
+.tai-kazari::before,
+.tai-kazari::after {
+    position: absolute;
+    clip-path: var(--tai-katachi);
+    content: "";
+}
+
+.tai-kazari::before {
+    z-index: -2;
+    inset: 0;
+    background: #171211;
+}
+
+.tai-kazari::after {
+    z-index: -1;
+    inset: 5%;
+    background: #ffe04f;
+}
+
+/* HPの割合は progress の値と最大値で表現する。 */
+.hp-ran {
+    display: grid;
+    grid-template-columns: auto minmax(1.5rem, 1fr) auto;
+    align-items: center;
+    gap: .37rem;
+    padding: .5rem .3rem .23rem;
+    font-weight: 900;
+}
+
+.hp-fuda {
+    padding: .06rem .4rem;
+    border: 2px solid #171211;
+    border-radius: 1rem;
+    font-size: clamp(.7rem, 1.9vw, 1.1rem);
+}
+
+.hp-suchi {
+    font-size: clamp(.75rem, 2.5vw, 1.55rem);
+    white-space: nowrap;
+}
+
+.hp-geji {
+    --hp-iro: #8bd63e;
+    width: 100%;
+    height: clamp(.78rem, 2.6vw, 1.65rem);
+    appearance: none;
+    overflow: hidden;
+    border: 2px solid #171211;
+    border-radius: 1rem;
+    background: #e9e4dc;
+}
+
+.hp-geji.hp-sukunai {
+    --hp-iro: #ffc631;
+}
+
+.hp-geji.hp-wazuka {
+    --hp-iro: #f96d70;
+}
+
+.hp-geji::-webkit-progress-bar {
+    background: #e9e4dc;
+}
+
+.hp-geji::-webkit-progress-value {
+    border-radius: 1rem;
+    background: var(--hp-iro);
+}
+
+.hp-geji::-moz-progress-bar {
+    border-radius: 1rem;
+    background: var(--hp-iro);
+}
+
+/* ノート風のログと黄色いスペースキー操作案内 */
+.batoru-rogu {
+    position: relative;
+    margin: 1.3rem 0 .85rem;
+    padding: 1.35rem clamp(.8rem, 6vw, 4.2rem) .5rem;
+    border: 3px solid #171211;
+    border-radius: 1.45rem;
+    background: #fffbf3;
+    box-shadow: 0 2px #171211;
+}
+
+.batoru-rogu h2 {
+    position: absolute;
+    top: -.75rem;
+    left: clamp(.8rem, 5vw, 3.5rem);
+    margin: 0;
+    padding: .03rem .85rem;
+    border: 2px solid #171211;
+    border-radius: 1.25rem;
+    background: #95dff9;
+    font-size: clamp(.95rem, 2.2vw, 1.25rem);
+    font-weight: 900;
+}
+
+.rogu-gyo p {
+    display: flex;
+    align-items: baseline;
+    gap: .45rem;
+    min-height: 1.5em;
+    margin: 0;
+    border-bottom: 1px solid #c5b9aa;
+    font-size: clamp(.95rem, 2.45vw, 1.35rem);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.rogu-gyo p:not(:empty)::before {
+    flex: none;
+    color: #006f9e;
+    content: "▶";
+}
+
+.rogu-gyo p:nth-child(2)::before {
+    color: #ae2254;
+}
+
+.batoru-sosa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .7rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1rem;
+    padding: .32rem clamp(.45rem, 4vw, 2.75rem);
+    border: 3px solid #171211;
+    border-radius: 3rem;
+    background: #ffe257;
+    color: #171211;
+    box-shadow: inset 0 -4px #f4ad05, 0 3px #171211;
+    font-size: clamp(.81rem, 2.4vw, 1.35rem);
+    font-weight: 900;
+}
+
+.batoru-sosa kbd {
+    padding: .25rem .82rem;
+    border: 3px solid #171211;
+    border-radius: 1.1rem;
+    background: #fffdf8;
+    box-shadow: inset 0 -4px #ddd6cf, 0 2px #171211;
+    font: inherit;
+    font-size: 1.13em;
+}
+
+/* 勝利したプレイヤーの色で、モーダルの帯とモンスター名を飾る。 */
+.kekka-modaru {
+    width: min(40rem, calc(100% - 1.25rem));
+    max-width: 100%;
+    max-height: calc(100% - 1.25rem);
+    overflow-y: auto;
+    padding: .38rem clamp(.7rem, 3vw, 1.35rem) 1rem;
+    border: 4px solid #171211;
+    border-radius: 2.8rem;
+    background: radial-gradient(ellipse at 50% 43%, #fffdf0 0 23%, #fff0bd 75%, #ffebac);
+    text-align: center;
+}
+
+.kekka-modaru .bakuhatsu-midashi {
+    font-size: clamp(2.25rem, 7vw, 3.8rem);
+}
+
+.shosha-fuda {
+    margin: 0 auto .25rem;
+    padding: .15rem .5rem;
+    border: 3px solid #171211;
+    border-radius: 2rem;
+    background: var(--batoru-iro);
+    font-size: clamp(1.15rem, 4.2vw, 2.7rem);
+    font-weight: 900;
+    -webkit-text-stroke: .13em #fff;
+    paint-order: stroke fill;
+}
+
+.shosha-fuda span {
+    color: #ffc936;
+    -webkit-text-stroke-color: #171211;
+}
+
+.shosha-butai {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    margin: 0 auto .55rem;
+    padding: .28rem .3rem .22rem;
+    background: repeating-conic-gradient(from -13deg at 50% 62%, #fff8df 0deg 15deg, #ffeaa6 15deg 31deg);
+}
+
+.shosha-butai img {
+    width: min(66%, 14.5rem);
+    height: clamp(5.7rem, 24vh, 10rem);
+    object-fit: contain;
+}
+
+.shosha-namae {
+    width: fit-content;
+    max-width: 92%;
+    margin: -.3rem 0 0;
+    padding: .05rem clamp(.65rem, 4vw, 2rem);
+    border: 3px solid #171211;
+    border-radius: 1rem .7rem;
+    background: var(--batoru-iro);
+    box-shadow: 0 3px #171211;
+    font-size: clamp(1.18rem, 3.5vw, 2.1rem);
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.kami-fubuki {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+}
+
+.kami-fubuki span {
+    position: absolute;
+    color: var(--batoru-iro);
+    font-size: clamp(1.05rem, 4vw, 1.8rem);
+    -webkit-text-stroke: .12em #171211;
+    paint-order: stroke fill;
+}
+
+.kami-fubuki span:nth-child(1) { top: 23%; left: 15%; color: #ffdb55; }
+.kami-fubuki span:nth-child(2) { top: 14%; left: 5%; transform: rotate(-17deg); }
+.kami-fubuki span:nth-child(3) { top: 59%; left: 9%; color: #fa9ac4; }
+.kami-fubuki span:nth-child(4) { top: 18%; right: 9%; transform: rotate(13deg); }
+.kami-fubuki span:nth-child(5) { top: 36%; right: 17%; color: #ffdb55; }
+.kami-fubuki span:nth-child(6) { top: 62%; right: 7%; color: #ade461; transform: rotate(13deg); }
+
+.kekka-suchi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+    margin: 0 0 .75rem;
+}
+
+.kekka-suchi div {
+    padding: .25rem .3rem .3rem;
+    border: 3px solid #171211;
+    border-radius: 1.34rem;
+    background: #fffaf0;
+}
+
+.kekka-suchi dt {
+    width: fit-content;
+    margin: 0 auto;
+    padding: .04rem .45rem;
+    border: 2px solid #171211;
+    border-radius: 1rem;
+    background: var(--batoru-usui-iro);
+    font-size: clamp(.8rem, 2.1vw, 1.15rem);
+    font-weight: 900;
+}
+
+.kekka-suchi dd {
+    margin: 0;
+    font-size: clamp(1.15rem, 4.3vw, 2.4rem);
+    line-height: 1.16;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.kekka-suchi strong {
+    color: #348719;
+}
+
+.kekka-suchi #shuryo-tan {
+    color: #b94a0c;
+}
+
+.kekka-modaru .kekka-modoru {
+    width: min(100%, 25rem);
+    padding: .2rem .65rem;
+    font-size: clamp(1.45rem, 4.5vw, 2.55rem);
+}
+
+@media (max-width: 38rem) {
+    .batoru-heda {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        min-height: 0;
+    }
+
+    .batoru-annaibun {
+        grid-row: 2;
+        grid-column: 1 / -1;
+    }
+
+    .batoru-heda .batoru-kazari {
+        display: none;
+    }
+
+    .taisen-kado {
+        padding: .3rem;
+        border-radius: 1.05rem;
+    }
+
+    .hp-ran {
+        grid-template-columns: auto 1fr;
+        gap: .17rem;
+        padding: .3rem .05rem .12rem;
+    }
+
+    .hp-geji {
+        grid-row: 2;
+        grid-column: 1 / -1;
+    }
+
+    .hp-suchi {
+        justify-self: end;
+    }
+}

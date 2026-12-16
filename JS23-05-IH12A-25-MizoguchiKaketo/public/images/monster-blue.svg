@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 170">
+  <!-- PLAYER A 用。青い体、黄色い角、太い輪郭の共通イラスト。 -->
+  <defs>
+    <linearGradient id="ao-iro" x2="0.4" y2="1"><stop stop-color="#cdf6ff"/><stop offset="1" stop-color="#73c9ef"/></linearGradient>
+  </defs>
+  <g stroke="#191618" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M66 54q1-34 11-35t23 31M130 50q11-36 21-33t13 37" fill="#ffdb42"/>
+    <path d="M111 41c42-3 72 17 81 53 5 18 2 28-5 34-4 3-10 4-17 1-3 19-16 21-27 11-18 7-41 7-62 0-10 11-24 8-27-8-20 1-26-20-18-43 10-30 38-47 75-48Z" fill="url(#ao-iro)"/>
+    <path d="M56 133q1-8 5-12m107 9q-1-8-6-12" fill="none"/>
+    <ellipse cx="92" cy="79" rx="17" ry="13" fill="#fffdf8" transform="rotate(-9 92 79)"/>
+    <ellipse cx="130" cy="77" rx="17" ry="13" fill="#fffdf8" transform="rotate(8 130 77)"/>
+    <path d="M103 115q5-23 13-21 7 3 12 22Z" fill="#ff9da7"/>
+  </g>
+  <g fill="#191618"><circle cx="95" cy="79" r="4.3"/><circle cx="128" cy="77" r="4.3"/></g>
+  <path d="M68 97l9-2m73 1 9 2" stroke="#f59eb5" stroke-width="5" stroke-linecap="round"/>
+</svg>

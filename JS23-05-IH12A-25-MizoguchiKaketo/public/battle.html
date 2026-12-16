@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- スペースキーで攻撃を進める対戦画面。決着後は同じ画面に結果を表示する。 -->
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>バトル！ | ナンバト</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/battle.css">
+    <script defer src="/js/validation.js"></script>
+    <script defer src="/js/battle.js"></script>
+</head>
+<body>
+    <!-- ロゴ・現在ターン・攻撃するプレイヤー -->
+    <header class="gamen-heda batoru-heda">
+        <img class="batoru-rogo" src="/images/logo.svg" alt="ナンバト">
+        <div class="batoru-annaibun">
+            <h1 class="gamen-midashi bakuhatsu-midashi">バトル！</h1>
+            <p class="kogeki-fuda"><strong id="kogeki-pureiya"></strong> のターン！</p>
+        </div>
+        <p class="tan-fuda">TURN <span id="tan-su">1</span></p>
+        <img class="batoru-kazari batoru-kazari-a" src="/images/monster-blue.svg" alt="">
+        <img class="batoru-kazari batoru-kazari-b" src="/images/monster-yellow.svg" alt="">
+    </header>
+
+    <main class="batoru-honbun">
+        <!-- 左右のモンスターカード。対戦中の表示ステータスはHPのみ。 -->
+        <div class="taisen-kado-ichiran">
+            <section class="taisen-kado pureiya-a" aria-labelledby="batoru-pureiya-a">
+                <h2 id="batoru-pureiya-a">PLAYER A</h2>
+                <div class="monsuta-butai">
+                    <p class="batoru-namae" id="batoru-namae-a"></p>
+                    <img src="/images/monster-blue.svg" alt="">
+                </div>
+                <div class="hp-ran">
+                    <span class="hp-fuda" aria-hidden="true">HP</span>
+                    <progress class="hp-geji" id="hp-geji-a" aria-label="PLAYER AのHP" max="1" value="0"></progress>
+                    <span id="hp-suchi-a" class="hp-suchi"></span>
+                </div>
+            </section>
+            <span class="tai-kazari" aria-hidden="true">VS</span>
+            <section class="taisen-kado pureiya-b" aria-labelledby="batoru-pureiya-b">
+                <h2 id="batoru-pureiya-b">PLAYER B</h2>
+                <div class="monsuta-butai">
+                    <p class="batoru-namae" id="batoru-namae-b"></p>
+                    <img src="/images/monster-pink.svg" alt="">
+                </div>
+                <div class="hp-ran">
+                    <span class="hp-fuda" aria-hidden="true">HP</span>
+                    <progress class="hp-geji" id="hp-geji-b" aria-label="PLAYER BのHP" max="1" value="0"></progress>
+                    <span id="hp-suchi-b" class="hp-suchi"></span>
+                </div>
+            </section>
+        </div>
+
+        <!-- 最新の攻撃結果とキーボード操作案内 -->
+        <section class="batoru-rogu" aria-labelledby="rogu-midashi">
+            <h2 id="rogu-midashi">バトルログ</h2>
+            <div class="rogu-gyo" aria-live="polite" aria-atomic="true">
+                <p id="kogeki-rogu"></p>
+                <p id="dameji-rogu"></p>
+            </div>
+        </section>
+        <p class="batoru-sosa"><kbd>SPACE</kbd> <span>スペースキーを押して進めよう！</span></p>
+    </main>
+
+    <!-- 勝者・残りHP・決着ターンを表示する結果ダイアログ -->
+    <dialog class="modaru kekka-modaru" id="taisen-kekka" aria-labelledby="kekka-midashi">
+        <h2 class="bakuhatsu-midashi" id="kekka-midashi">対戦終了！</h2>
+        <p class="shosha-fuda"><span aria-hidden="true">♛</span> <strong id="shosha-pureiya"></strong></p>
+        <div class="shosha-butai">
+            <div class="kami-fubuki" aria-hidden="true">
+                <span>✦</span><span>◆</span><span>★</span><span>◆</span><span>✦</span><span>◆</span>
+            </div>
+            <img id="shosha-e" alt="">
+            <p id="shosha-namae" class="shosha-namae"></p>
+        </div>
+        <dl class="kekka-suchi">
+            <div>
+                <dt>残りHP</dt>
+                <dd><strong id="shosha-genzai-hp"></strong> / <span id="shosha-saidai-hp"></span></dd>
+            </div>
+            <div>
+                <dt>戦闘ターン数</dt>
+                <dd><strong id="shuryo-tan"></strong> ターン</dd>
+            </div>
+        </dl>
+        <button type="button" class="kyotsu-botan kiiro kekka-modoru" id="kekka-modoru" autofocus><span aria-hidden="true">←</span> 戻る</button>
+    </dialog>
+</body>
+</html>

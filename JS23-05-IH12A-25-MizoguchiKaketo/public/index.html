@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- ナンバトのタイトル画面。STARTで所持モンスターのホーム画面へ移動する。 -->
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ナンバト</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
+    <main class="taitoru-gamen">
+        <!-- 共通ロゴとキャッチコピー -->
+        <h1 class="taitoru-rogo"><img src="/images/logo.svg" alt="ナンバト" width="450" height="145"></h1>
+        <p class="taitoru-kotoba">身の回りの数字でモンスターを召喚してバトルをしよう</p>
+        <a href="/home.html" class="kyotsu-botan kiiro hajimeru-botan">START</a>
+
+        <!-- 画面の四隅を飾る共通モンスターと数字 -->
+        <div class="taitoru-kazari" aria-hidden="true">
+            <span class="suji-fukidashi"><b>1</b><b>2</b><b>3</b>…！</span>
+            <span class="kazari-hoshi hoshi-ue">✦</span>
+            <span class="kazari-hoshi hoshi-shita">★</span>
+            <span class="kazari-suji suji-hidari">7</span>
+            <span class="kazari-suji suji-migi">6</span>
+            <span class="kazari-suji suji-shita">9</span>
+            <img class="taitoru-monsuta hidari-monsuta" src="/images/monster-blue.svg" alt="">
+            <img class="taitoru-monsuta migi-monsuta" src="/images/monster-pink.svg" alt="">
+            <img class="taitoru-monsuta shita-monsuta" src="/images/monster-yellow.svg" alt="">
+        </div>
+    </main>
+</body>
+</html>

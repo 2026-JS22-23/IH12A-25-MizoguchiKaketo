@@ -1,0 +1,65 @@
+/* タイトル画面専用。中央にロゴとSTART、周囲に数字とモンスターを置く。 */
+.taitoru-gamen {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(.85rem, 2.4vw, 1.5rem);
+    width: min(100%, 1120px);
+    min-height: max(580px, 100svh);
+    margin-inline: auto;
+    padding: 4.5rem 1rem 7rem;
+    text-align: center;
+    overflow: hidden;
+}
+
+.taitoru-rogo { width: min(82%, 770px); }
+.taitoru-rogo img { display: block; width: 100%; height: auto; }
+.taitoru-kotoba {
+    max-width: 32em;
+    font-size: clamp(1.05rem, 2.55vw, 1.68rem);
+    text-shadow: 2px 2px #fffdf6, -2px -2px #fffdf6;
+}
+.hajimeru-botan {
+    min-width: min(65%, 350px);
+    border-width: 4px;
+    border-radius: 2em;
+    font-size: clamp(1.7rem, 5vw, 3.1rem);
+    letter-spacing: .1em;
+    background-image: linear-gradient(170deg, #fff5a2, transparent 70%);
+}
+
+/* コミック風の小物。STARTや本文には重ならないよう背面へ置く。 */
+.taitoru-kazari { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.taitoru-kazari > * { position: absolute; }
+.suji-fukidashi {
+    left: 8%; top: 8%;
+    background: #fffdfa;
+    border: var(--wakusen);
+    border-radius: 45% 50% 44% 42%;
+    padding: .2em .5em;
+    rotate: -13deg;
+    font-size: clamp(1.15rem, 4vw, 2.6rem);
+}
+.suji-fukidashi b:nth-child(1) { color: #d8564e; }
+.suji-fukidashi b:nth-child(2) { color: #307fc9; }
+.suji-fukidashi b:nth-child(3) { color: #699d34; }
+.kazari-hoshi { color: #ffe15a; -webkit-text-stroke: 2px var(--sumi); font-size: clamp(1.8rem, 6vw, 4rem); }
+.hoshi-ue { top: 6%; right: 21%; rotate: 14deg; }
+.hoshi-shita { bottom: 4%; left: 52%; rotate: -9deg; }
+.kazari-suji { font-size: clamp(2.4rem, 8vw, 5.3rem); }
+.suji-hidari { left: 4%; top: 25%; color: #408dc7; rotate: -15deg; }
+.suji-migi { right: 4%; top: 24%; color: #e69b18; rotate: 15deg; }
+.suji-shita { left: 32%; bottom: 5%; color: #78aa52; rotate: -14deg; }
+.taitoru-monsuta { width: clamp(100px, 20vw, 220px); }
+.hidari-monsuta { left: 2%; bottom: 6%; rotate: -13deg; }
+.migi-monsuta { right: 1%; top: 40%; width: clamp(100px, 17vw, 190px); rotate: 13deg; }
+.shita-monsuta { right: 7%; bottom: 5%; rotate: 12deg; }
+
+@media (max-width: 720px) {
+    .migi-monsuta { top: 12%; right: 6%; }
+    .suji-migi { top: 18%; right: 36%; }
+    .suji-hidari { top: 18%; }
+}
