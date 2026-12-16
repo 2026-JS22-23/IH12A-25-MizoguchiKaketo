@@ -16,7 +16,7 @@
         <img class="batoru-rogo" src="/images/logo.svg" alt="ナンバト">
         <div class="batoru-annaibun">
             <h1 class="gamen-midashi bakuhatsu-midashi">バトル！</h1>
-            <p class="kogeki-fuda"><strong id="kogeki-pureiya"></strong> のターン！</p>
+            <p class="kogeki-fuda"><strong id="kogeki-pureiya"></strong> の番！</p>
         </div>
         <p class="tan-fuda">TURN <span id="tan-su">1</span></p>
         <img class="batoru-kazari batoru-kazari-a" src="/images/monster-blue.svg" alt="">
@@ -61,10 +61,10 @@
                 <p id="dameji-rogu"></p>
             </div>
         </section>
-        <p class="batoru-sosa"><kbd>SPACE</kbd> <span>スペースキーを押して進めよう！</span></p>
+        <p class="batoru-sosa"><kbd>SPACE</kbd> <span>スペースキーを1回押すと1回攻撃！</span></p>
     </main>
 
-    <!-- 勝者・残りHP・決着ターンを表示する結果ダイアログ -->
+    <!-- 勝者・残りHP・双方が攻撃し終えたターン数を表示する結果ダイアログ -->
     <dialog class="modaru kekka-modaru" id="taisen-kekka" aria-labelledby="kekka-midashi">
         <h2 class="bakuhatsu-midashi" id="kekka-midashi">対戦終了！</h2>
         <p class="shosha-fuda"><span aria-hidden="true">♛</span> <strong id="shosha-pureiya"></strong></p>
@@ -81,7 +81,7 @@
                 <dd><strong id="shosha-genzai-hp"></strong> / <span id="shosha-saidai-hp"></span></dd>
             </div>
             <div>
-                <dt>戦闘ターン数</dt>
+                <dt>完了ターン数</dt>
                 <dd><strong id="shuryo-tan"></strong> ターン</dd>
             </div>
         </dl>

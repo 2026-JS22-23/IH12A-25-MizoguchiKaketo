@@ -103,11 +103,11 @@ test('0ダメージ・長押し防止・ATK上昇・HP表示・ターン交代�
     const taisen = runInContext('taisen', gamen.kankyo);
     assert.equal(kiNyuuryoku(gamen, { code: 'Enter' }), false);
     assert.equal(kiNyuuryoku(gamen, { repeat: true }), true);
-    assert.equal(taisen.tanSu, 1);
+    assert.equal(taisen.kanryoTanSu, 0);
     const botan = new KariYoso();
     botan.closest = () => botan;
     assert.equal(kiNyuuryoku(gamen, { target: botan }), false);
-    assert.equal(taisen.tanSu, 1);
+    assert.equal(taisen.kanryoTanSu, 0);
 
     assert.equal(kiNyuuryoku(gamen), true);
     assert.equal(gamen.yoso('kogeki-rogu').textContent, '青の攻撃！');
@@ -116,13 +116,16 @@ test('0ダメージ・長押し防止・ATK上昇・HP表示・ターン交代�
     assert.equal(taisen.pureiya.A.genzaiAtk, 55);
     assert.equal(taisen.pureiya.B.genzaiAtk, 150);
     assert.equal(gamen.yoso('kogeki-pureiya').textContent, 'PLAYER B');
+    assert.equal(gamen.yoso('tan-su').textContent, 1);
+    assert.equal(taisen.kanryoTanSu, 0);
 
     kiNyuuryoku(gamen);
     assert.equal(gamen.yoso('hp-suchi-a').textContent, '100 / 200');
     assert.equal(gamen.yoso('hp-geji-a').value, 100);
     assert.equal(gamen.yoso('hp-geji-a').max, 200);
     assert.equal(gamen.yoso('hp-geji-a').kurasu.has('hp-sukunai'), true);
-    assert.equal(gamen.yoso('tan-su').textContent, 3);
+    assert.equal(gamen.yoso('tan-su').textContent, 2);
+    assert.equal(taisen.kanryoTanSu, 1);
     assert.equal(taisen.pureiya.B.genzaiAtk, 160);
 
     // 再読み込み時は、戦闘で書き換えていない保存内容からやり直せる。
@@ -145,10 +148,11 @@ test('対戦中のATKは初期値の上限150を超えられ、決着時にはAT
     assert.equal(gamen.yoso('taisen-kekka').kurasu.has('pureiya-a'), true);
     assert.equal(gamen.yoso('shosha-pureiya').textContent, 'PLAYER A の勝利！');
     assert.equal(gamen.yoso('shosha-genzai-hp').textContent, 200);
-    assert.equal(gamen.yoso('shuryo-tan').textContent, 3);
-    assert.equal(gamen.yoso('tan-su').textContent, 3);
+    // 第2ターンの先攻で決着したので、完了したのは第1ターンだけ。
+    assert.equal(gamen.yoso('shuryo-tan').textContent, 1);
+    assert.equal(gamen.yoso('tan-su').textContent, 2);
     assert.equal(kiNyuuryoku(gamen), false);
-    assert.equal(taisen.tanSu, 3);
+    assert.equal(taisen.kanryoTanSu, 1);
 
     gamen.yoso('kekka-modoru').sosa.click();
     assert.equal(gamen.hozon.has(HOZON_KI), false);
@@ -163,7 +167,24 @@ test('PLAYER Bの先攻、勝利の表示とイラストも正しい', () => {
     assert.equal(gamen.yoso('shosha-pureiya').textContent, 'PLAYER B の勝利！');
     assert.equal(gamen.yoso('shosha-e').src, '/images/monster-pink.svg');
     assert.equal(gamen.yoso('shosha-namae').textContent, '桃');
+    assert.equal(gamen.yoso('shuryo-tan').textContent, 0);
+});
+
+test('後攻のとどめは1ターンに数え、画面を次のターンへ進めない', () => {
+    // PLAYER Bが先攻でも、後攻（PLAYER A）の攻撃終了がターンの区切りになる。
+    const gamen = batoruGamen(
+        { ...MONSUTA_A, atk: 150 },
+        { ...MONSUTA_B, hp: 70, atk: 10, spd: 100 }
+    );
+    assert.equal(gamen.yoso('kogeki-pureiya').textContent, 'PLAYER B');
+    kiNyuuryoku(gamen);
+    assert.equal(gamen.yoso('kogeki-pureiya').textContent, 'PLAYER A');
+    assert.equal(gamen.yoso('tan-su').textContent, 1);
+    kiNyuuryoku(gamen);
+    assert.equal(gamen.yoso('taisen-kekka').open, true);
+    assert.equal(gamen.yoso('shosha-pureiya').textContent, 'PLAYER A の勝利！');
     assert.equal(gamen.yoso('shuryo-tan').textContent, 1);
+    assert.equal(gamen.yoso('tan-su').textContent, 1);
 });
 
 test('未保存・不正な対戦データは破棄して準備画面へ戻る', () => {

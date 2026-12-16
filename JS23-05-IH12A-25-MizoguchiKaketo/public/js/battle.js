@@ -89,10 +89,12 @@ function taisenDetaYomikomi() {
             return null;
         }
 
+        const senkoPureiya = senkoHantei(monsutaA, monsutaB);
         return {
             pureiya: { A: taisenMonsutaSakusei(monsutaA), B: taisenMonsutaSakusei(monsutaB) },
-            tanSu: 1,
-            genzaiPureiya: senkoHantei(monsutaA, monsutaB),
+            kanryoTanSu: 0,
+            senkoPureiya,
+            genzaiPureiya: senkoPureiya,
             taisenShuryoFlg: false,
             shosha: null
         };
@@ -128,15 +130,15 @@ function hpHyoji(pureiya) {
     document.getElementById(`hp-suchi-${hyoki}`).textContent = `${genzaiHp} / ${saidaiHp}`;
 }
 
-/** 現在のターン番号と、このターンに攻撃する側を表示する。 */
+/** 進行中のターン番号と、次に攻撃する側を表示する。 */
 function tanHyojiKoshin() {
-    tanHyoji.textContent = taisen.tanSu;
+    tanHyoji.textContent = taisen.kanryoTanSu + 1;
     kogekiPureiyaFuda.textContent = `PLAYER ${taisen.genzaiPureiya}`;
     kogekiPureiyaFuda.classList.toggle('pureiya-a', taisen.genzaiPureiya === 'A');
     kogekiPureiyaFuda.classList.toggle('pureiya-b', taisen.genzaiPureiya === 'B');
 }
 
-/** 勝者の情報と確定したターン数をモーダルに表示する。 */
+/** 勝者の情報と、双方が攻撃し終えたターン数をモーダルに表示する。 */
 function taisenKekkaHyoji() {
     const shosha = taisen.pureiya[taisen.shosha];
     kekkaModaru.classList.add(`pureiya-${taisen.shosha.toLowerCase()}`);
@@ -145,7 +147,7 @@ function taisenKekkaHyoji() {
     document.getElementById('shosha-namae').textContent = shosha.namae;
     document.getElementById('shosha-genzai-hp').textContent = shosha.genzaiHp;
     document.getElementById('shosha-saidai-hp').textContent = shosha.saidaiHp;
-    document.getElementById('shuryo-tan').textContent = taisen.tanSu;
+    document.getElementById('shuryo-tan').textContent = taisen.kanryoTanSu;
     kekkaModaru.showModal();
 }
 
@@ -163,6 +165,11 @@ function kogekiShori() {
     kogekiRogu.textContent = `${kogekigawa.namae}の攻撃！`;
     damejiRogu.textContent = `${bogyogawa.namae}に${dameji}ダメージ！`;
 
+    // 後攻の攻撃まで終えた時点で1ターン。後攻がとどめを刺した場合も数える。
+    if (kogekiPureiya !== taisen.senkoPureiya) {
+        taisen.kanryoTanSu += 1;
+    }
+
     if (bogyogawa.genzaiHp === 0) {
         taisen.shosha = kogekiPureiya;
         taisen.taisenShuryoFlg = true;
@@ -173,7 +180,6 @@ function kogekiShori() {
     // 継続時は、ダメージ量に関係なく攻撃した側だけを強くする。
     kogekigawa.genzaiAtk += kogekigawa.up;
     taisen.genzaiPureiya = bogyoPureiya;
-    taisen.tanSu += 1;
     tanHyojiKoshin();
 }
 
